@@ -90,8 +90,8 @@ def lojas():
     INNER JOIN locais AS loc ON loc.ID_Local = l.ID_Local
     ORDER BY l.Loja
     """
-    return render_template("tabela.html", titulo="Lojas", dados=consultar(sql)
-                           vazio="Nenhum Vendedor Cadastrado.")
+    return render_template("tabela.html", titulo="Lojas", dados=consultar(sql),
+                        vazio="Nenhum Vendedor Cadastrado.")
 
 @app.route("/pedidos")
 def pedidos():
@@ -109,7 +109,7 @@ def pedidos():
     LIMIT 100
     """
     return render_template("tabela.html", titulo="Pedidos (100 mais recentes)",
-                           dados=consultar(sql), detalhe="pedido_detalhe")
+                        dados=consultar(sql), detalhe="pedido_detalhe")
 
 
 @app.route("/pedidos/<int:ident>")
@@ -138,7 +138,7 @@ def pedido_detalhe(ident):
     """, (ident,))
     pagamentos = consultar("""
     SELECT pg.ID_Pagamento AS ID, f.Descricao AS Forma, s.Descricao AS Status,
-           pg,Valor_Pagmento AS Valor, pg.Data_Pagamento AS Data
+        pg,Valor_Pagmento AS Valor, pg.Data_Pagamento AS Data
     FROM pagamentos AS pg 
     INNER JOIN formas_pagamento AS f ON f.ID_Forma = pg.ID_Forma
     INNER JOIN status_pagamento AS s ON s.ID_Status = pg.ID_Status
@@ -147,4 +147,4 @@ def pedido_detalhe(ident):
     """, (ident,))
     soma_itens = sum((i["subtotal"] for i in itens), Decimal("0.00"))
     return render_template("pedido.html", pedido=pedido, itens=itens,
-                           pagamentos=pagamentos, soma_itens=soma_itens)    
+                        pagamentos=pagamentos, soma_itens=soma_itens)    
